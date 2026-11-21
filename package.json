@@ -1,0 +1,13 @@
+{
+  "name": "whyslow",
+  "version": "0.1.0",
+  "description": "Why did my React app re-render? Reads a React DevTools Profiler export, finds context fan-outs, render cascades and broken memo, compares before/after, and makes an evidence pack for AI.",
+  "type": "module",
+  "bin": { "whyslow": "bin/whyslow.js" },
+  "files": ["bin", "README.md", "LICENSE"],
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=18" },
+  "keywords": ["react", "performance", "profiler", "devtools", "re-render", "memo", "react-compiler", "ai"],
+  "author": "Himanshu Srivastava",
+  "license": "MIT"
+}
