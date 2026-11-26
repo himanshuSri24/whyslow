@@ -3,7 +3,7 @@
 **Why did my React app re-render?** Feed it the profile you saved from React DevTools and it tells you, in plain words, what re-rendered, why, and what to try first.
 
 ```
-npx whyslow profile.json
+npx @dev-with-coffee/whyslow profile.json
 ```
 
 ```
