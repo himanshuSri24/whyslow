@@ -18,6 +18,24 @@ Findings
 
 ```
 
+## Try it in 30 seconds (no React app needed)
+
+Download a real profile from the talk demo (a 900-tile dashboard that lags when you type) and run it:
+
+```
+curl -O https://raw.githubusercontent.com/himanshuSri24/whyslow/master/test/fixtures/cascade-bad.json
+npx @dev-with-coffee/whyslow cascade-bad.json
+```
+
+Then see the fix measured against it:
+
+```
+curl -O https://raw.githubusercontent.com/himanshuSri24/whyslow/master/test/fixtures/cascade-fixed.json
+npx @dev-with-coffee/whyslow cascade-bad.json cascade-fixed.json
+```
+
+On Windows PowerShell, use `curl.exe -O ...` instead of `curl -O`.
+
 ## Three commands
 
 | | |
@@ -47,11 +65,27 @@ I asked an AI "typing in my 900-tile dashboard lags, why?" with no data. It gave
 
 Tools find it. AI explains it. You decide.
 
-## Getting `profile.json`
+## Run it on your own app
 
-1. React DevTools > **Profiler** > gear icon > tick **Record why each component rendered while profiling**.
-2. Record the slow interaction, ideally with Chrome's CPU throttling at 4x or 6x.
-3. Stop, then click **Save profile**.
+1. Install **React DevTools** ([Chrome](https://chromewebstore.google.com/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi), [Firefox](https://addons.mozilla.org/firefox/addon/react-devtools/), or `npx react-devtools` for React Native). Run your app in **development** mode, since production builds don't profile unless you use the profiling build.
+2. Open DevTools > **Profiler** tab > gear icon > tick **Record why each component rendered while profiling**. Without this, whyslow can count renders but can't say why they happened.
+3. Optional but worth it: Chrome DevTools > Performance > CPU **4x or 6x slowdown**, so your laptop behaves like a mid-range phone.
+4. Click record (the blue circle), do the one slow thing (type in the box, open the modal, scroll the list), then stop. Keep it short, 2-5 seconds.
+5. Click the **down-arrow (Save profile)** button. You get a `.json` file.
+6. Run `npx @dev-with-coffee/whyslow that-file.json`.
+
+To check a fix: save a profile before, change the code, record **the same interaction** again, and run `npx @dev-with-coffee/whyslow before.json after.json`.
+
+Prefer a global install? `npm i -g @dev-with-coffee/whyslow`, then just `whyslow profile.json`.
+
+## Troubleshooting
+
+| You see | Do this |
+|---|---|
+| `doesn't look like a React DevTools Profiler export` | You saved a Chrome Performance trace, not a React one. Use the React **Profiler** tab's Save button. |
+| `Tip: turn on "Record why each component rendered"` | Tick the gear-icon setting from step 2 and record again. |
+| `npx whyslow` gives a 404 | The package is scoped: `npx @dev-with-coffee/whyslow`. |
+| No findings | Nothing re-rendered more than it needed to in that recording. Record the interaction that actually feels slow, with CPU throttling on. |
 
 The test fixtures are real exports of the demos from my talk "React Performance Patterns Developers Often Get Wrong" (WeAreDevelopers India, 2026), recorded with React DevTools 8 and React 19.
 
