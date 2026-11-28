@@ -20,21 +20,13 @@ Findings
 
 ## Try it in 30 seconds (no React app needed)
 
-Download a real profile from the talk demo (a 900-tile dashboard that lags when you type) and run it:
-
 ```
-curl -O https://raw.githubusercontent.com/himanshuSri24/whyslow/master/test/fixtures/cascade-bad.json
-npx @dev-with-coffee/whyslow cascade-bad.json
+npx @dev-with-coffee/whyslow --demo
 ```
 
-Then see the fix measured against it:
+It downloads two real profiles from the talk demo (a 900-tile dashboard that lags when you type), explains why it lags, then shows the fix measured against it. Works the same in bash, zsh, cmd and PowerShell.
 
-```
-curl -O https://raw.githubusercontent.com/himanshuSri24/whyslow/master/test/fixtures/cascade-fixed.json
-npx @dev-with-coffee/whyslow cascade-bad.json cascade-fixed.json
-```
-
-On Windows PowerShell, use `curl.exe -O ...` instead of `curl -O`.
+Any profile can also be a URL: `npx @dev-with-coffee/whyslow https://example.com/profile.json`.
 
 ## Three commands
 
@@ -84,6 +76,7 @@ Prefer a global install? `npm i -g @dev-with-coffee/whyslow`, then just `whyslow
 |---|---|
 | `doesn't look like a React DevTools Profiler export` | You saved a Chrome Performance trace, not a React one. Use the React **Profiler** tab's Save button. |
 | `Tip: turn on "Record why each component rendered"` | Tick the gear-icon setting from step 2 and record again. |
+| `curl -O` asks for `Uri:` in PowerShell | That `curl` is PowerShell's own command. Use `curl.exe -O ...`, or skip the download and pass the URL straight to whyslow. |
 | `npx whyslow` gives a 404 | The package is scoped: `npx @dev-with-coffee/whyslow`. |
 | No findings | Nothing re-rendered more than it needed to in that recording. Record the interaction that actually feels slow, with CPU throttling on. |
 

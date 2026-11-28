@@ -11,13 +11,28 @@ import { pathToFileURL } from "node:url";
 import { basename } from "node:path";
 
 const FRAME_MS = 16.7;
+const DEMO = "https://raw.githubusercontent.com/himanshuSri24/whyslow/master/test/fixtures/";
 const MEMO = 8, FORWARD_REF = 6, HOST = 7; // DevTools element types we care about
 const BLIND_SPOTS = "A profile only shows renders. It cannot show stale closures, leaked listeners or subscriptions, race conditions, or network calls. For those: the react-hooks lint rules, effect cleanups, and a heap snapshot.";
 
 // ---------- read ----------
 export function load(path) {
+  let text;
+  try { text = readFileSync(path, "utf8"); }
+  catch (e) { fail(`Could not read ${path}: ${e.message}`); }
+  return parse(text, path);
+}
+// A profile can also be an http(s) URL, so the demo needs no download step (Node 18+ has fetch).
+async function loadAny(path) {
+  if (!/^https?:\/\//.test(path)) return load(path);
+  let res;
+  try { res = await fetch(path); } catch (e) { fail(`Could not download ${path}: ${e.message}`); }
+  if (!res.ok) fail(`Could not download ${path}: HTTP ${res.status}`);
+  return parse(await res.text(), path);
+}
+function parse(text, path) {
   let data;
-  try { data = JSON.parse(readFileSync(path, "utf8")); }
+  try { data = JSON.parse(text); }
   catch (e) { fail(`Could not read ${path}: ${e.message}`); }
   if (!data || !Array.isArray(data.dataForRoots)) fail(`${path} doesn't look like a React DevTools Profiler export (no dataForRoots). In DevTools: Profiler tab > record > stop > the down-arrow "Save profile" button.`);
   return data;
@@ -207,6 +222,9 @@ const HELP = `whyslow: why did my React app re-render?
   whyslow before.json after.json    compare two recordings of the same interaction
   whyslow profile.json --ai [-o f]  evidence pack to paste into an AI chat
   whyslow profile.json --json       machine-readable summary
+  whyslow --demo                    try it on a real profile from a laggy 900-tile demo
+
+A profile can be a file path or an http(s) URL.
 
 Get profile.json: React DevTools > Profiler > gear > tick "Record why each component
 rendered", record the slow interaction, stop, then "Save profile".`;
@@ -216,12 +234,15 @@ try { isMain = import.meta.url === pathToFileURL(realpathSync(process.argv[1])).
 if (isMain) {
   const args = process.argv.slice(2);
   if (!args.length || args.includes("-h") || args.includes("--help")) { console.log(HELP); process.exit(0); }
-  const files = args.filter(x => !x.startsWith("-") && args[args.indexOf(x) - 1] !== "-o");
   const outIdx = args.indexOf("-o"), outFile = outIdx >= 0 ? args[outIdx + 1] : null;
+  const demo = args.includes("--demo");
+  const files = demo ? [DEMO + "cascade-bad.json", DEMO + "cascade-fixed.json"] : args.filter((x, i) => !x.startsWith("-") && args[i - 1] !== "-o");
   if (!files.length) fail("give me a profile.json");
-  const as = files.map(f => analyse(load(f), basename(f)));
+  if (demo) console.log(D("Downloading two real React DevTools profiles of a 900-tile dashboard that lags while you type...\n"));
+  const as = await Promise.all(files.map(async f => analyse(await loadAny(f), basename(f))));
   let text;
-  if (as.length === 2) text = compare(as[0], as[1]);
+  if (demo) text = report(as[0]) + "\n\n" + B("After the fix (the same typing, recorded again):") + "\n" + compare(as[0], as[1]) + "\n\n" + D("Your turn: record your own app in React DevTools > Profiler, Save profile, then run whyslow on that file.");
+  else if (as.length === 2) text = compare(as[0], as[1]);
   else if (args.includes("--ai")) text = evidence(as[0]);
   else if (args.includes("--json")) text = JSON.stringify(as[0], null, 2);
   else text = report(as[0]);
