@@ -1,15 +1,37 @@
 {
   "name": "@dev-with-coffee/whyslow",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Why did my React app re-render? Reads a React DevTools Profiler export, finds context fan-outs, render cascades and broken memo, compares before/after, and makes an evidence pack for AI.",
   "type": "module",
-  "bin": { "whyslow": "bin/whyslow.js" },
-  "files": ["bin", "README.md", "LICENSE"],
-  "scripts": { "test": "node --test" },
-  "engines": { "node": ">=18" },
-  "keywords": ["react", "performance", "profiler", "devtools", "re-render", "memo", "react-compiler", "ai"],
+  "bin": {
+    "whyslow": "bin/whyslow.js"
+  },
+  "files": [
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "react",
+    "performance",
+    "profiler",
+    "devtools",
+    "re-render",
+    "memo",
+    "react-compiler",
+    "ai"
+  ],
   "author": "Himanshu Srivastava",
   "license": "MIT",
-  "repository": { "type": "git", "url": "git+https://github.com/himanshuSri24/whyslow.git" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/himanshuSri24/whyslow.git"
+  },
   "homepage": "https://github.com/himanshuSri24/whyslow#readme"
 }
