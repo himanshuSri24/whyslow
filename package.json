@@ -1,6 +1,6 @@
 {
   "name": "@dev-with-coffee/whyslow",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Why did my React app re-render? Reads a React DevTools Profiler export, finds context fan-outs, render cascades and broken memo, compares before/after, and makes an evidence pack for AI.",
   "type": "module",
   "bin": {
