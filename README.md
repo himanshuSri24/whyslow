@@ -6,6 +6,8 @@
 npx @dev-with-coffee/whyslow profile.json
 ```
 
+![whyslow --demo: finds the context that re-renders 900 tiles, then measures the fix](docs/demo.gif)
+
 ```
 whyslow · cascade-bad.json
 4 commits · 7,228 component renders · median 48.8 ms · slowest 48.8 ms
